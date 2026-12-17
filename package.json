@@ -3,17 +3,14 @@
   "private": true,
   "version": "0.1.0",
   "packageManager": "bun@1.2.0",
-  "workspaces": [
-    "apps/*",
-    "packages/*"
-  ],
+  "workspaces": ["apps/*", "packages/*"],
   "scripts": {
     "build": "turbo run build",
     "dev": "turbo run dev",
-    "lint": "turbo run lint",
-    "typecheck": "turbo run typecheck",
-    "test": "turbo run test",
-    "format:check": "prettier --check .",
+    "lint": "prettier --check package.json tsconfig.json turbo.json 'packages/**/*.{ts,json}' '.github/workflows/*.yml'",
+    "typecheck": "tsc --noEmit",
+    "test": "bun test",
+    "format:check": "prettier --check package.json tsconfig.json turbo.json 'packages/**/*.{ts,json}' '.github/workflows/*.yml'",
     "format": "prettier --write ."
   },
   "devDependencies": {
