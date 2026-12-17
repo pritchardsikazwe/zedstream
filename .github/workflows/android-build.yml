@@ -1,0 +1,19 @@
+name: Android Build
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "apps/mobile/**"
+      - "packages/**"
+permissions:
+  contents: read
+jobs:
+  scaffold-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+      - run: bun install --frozen-lockfile
+      - run: echo "Configure Expo/EAS Android builds after the mobile app scaffold is implemented."
