@@ -1,0 +1,20 @@
+name: Web Deploy
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "apps/web/**"
+      - "packages/**"
+      - "package.json"
+      - "bun.lock"
+      - "turbo.json"
+permissions:
+  contents: read
+# Add Cloudflare deployment only after the web app and staging environment exist.
+# Store CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID as repository secrets.
+jobs:
+  deployment-placeholder:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Deployment is intentionally disabled until staging is configured."
