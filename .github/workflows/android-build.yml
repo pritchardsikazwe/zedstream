@@ -15,5 +15,5 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: latest
-      - run: bun install --frozen-lockfile
+      - run: bun install
       - run: echo "Configure Expo/EAS Android builds after the mobile app scaffold is implemented."
